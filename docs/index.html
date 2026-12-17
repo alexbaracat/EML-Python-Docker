@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>EML Inspector</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Inspect .eml files in your browser: headers, links, attachments, hashes and risk hints. Nothing is uploaded.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@500;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/plugins/line-numbers/prism-line-numbers.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="index.css">
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <nav>
+      <a href="./" class="brand"><span class="brand-dot"></span>EML Inspector</a>
+      <div class="nav-menu">
+        <a href="#upload" class="nav-link">Upload</a>
+        <a href="#results" class="nav-link" id="nav-results" hidden>Results</a>
+        <a href="https://github.com/alexbaracat/EML-Python-Docker" class="nav-link" rel="noopener">GitHub</a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" id="upload">
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+  <div class="container">
+    <div class="hero-layout">
+      <div class="fade-in-up">
+        <div class="badge-pill">
+          <span><b>Client-side</b></span>
+          <span>EML Forensics</span>
+          <span>Docker-ready</span>
+        </div>
+        <h1 class="hero-title hero-title-margin">
+          Inspect emails<br>
+          <span class="gradient-text">without leaving your browser.</span>
+        </h1>
+        <p class="hero-subtitle">
+          Drag &amp; drop a single <code>.eml</code> file or a <code>.zip</code> with multiple EMLs to visualize headers,
+          links, attachments, and risk hints. Everything is analysed locally in your browser, so your emails are never uploaded.
+        </p>
+        <div class="hero-meta">
+          <span>
+            <svg viewBox="0 0 24 24" fill="none"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            No server, no uploads. Prefer self-hosting? The Docker version is on GitHub.
+          </span>
+          <span>
+            <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/><path d="M12 7v5l3 2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Analyze email structure in seconds.
+          </span>
+        </div>
+        <div class="stats-row">
+          <div class="stat-card"><div class="stat-label">Emails inspected</div><div class="stat-value" id="stat-scanned">0</div><div class="stat-hint">This session</div></div>
+          <div class="stat-card"><div class="stat-label">High-risk flagged</div><div class="stat-value" id="stat-high">0</div><div class="stat-hint">Based on headers, links &amp; attachments</div></div>
+          <div class="stat-card"><div class="stat-label">Batch uploads</div><div class="stat-value">ZIP</div><div class="stat-hint">Per-file breakdown</div></div>
+        </div>
+        <div class="flash-container" id="flash" hidden></div>
+      </div>
+
+      <div class="dashboard-preview fade-in-up delay-2">
+        <div class="dashboard-frame">
+          <div class="upload-label">Open EML or ZIP</div>
+          <div id="drop-zone">
+            <strong>Drop .eml file or .zip here</strong>
+            <span>or click to browse from your device</span>
+            <small>In ZIP mode, every <code>.eml</code> is parsed and listed in the batch results table.</small>
+            <input id="file-input" type="file" accept=".eml,.zip,message/rfc822">
+          </div>
+          <div id="status"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div id="results-root"></div>
+
+<footer>
+  <div class="container">
+    <p>&copy; 2026 EML Inspector &middot; Built for security analysis and Docker practice.</p>
+  </div>
+</footer>
+
+<script src="vendor/jszip.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/prism.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/plugins/line-numbers/prism-line-numbers.min.js"></script>
+<script src="eml.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
